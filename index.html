@@ -169,6 +169,9 @@
     background: var(--fg);
     transform: translateX(-50%) rotate(45deg);
   }
+  .tip img { display: block; width: 100%; height: auto; margin-top: 0.5rem; border-radius: 6px; }
+  .tip.below { transform: translate(-50%, 12px); }
+  .tip.below::after { bottom: auto; top: -5px; }
   .tip .city { display: block; font-weight: 600; margin-bottom: 0.15rem; }
   .tip .ev + .ev { margin-top: 0.2rem; }
   .tip .place + .place { margin-top: 0.55rem; padding-top: 0.5rem; border-top: 1px solid color-mix(in srgb, var(--bg) 25%, transparent); }
@@ -240,7 +243,8 @@ const PLACES = [
   { city: "Torino, Italy", lon: 7.6869, lat: 45.0703, type: "job",
     events: [{ title: "B.Sc. degree", note: "2018" }, { title: "M.Sc. degree", note: "2020" }] },
   { city: "Heidelberg, Germany", lon: 8.6724, lat: 49.3988, type: "job",
-    events: [{ title: "PhD", note: "2024" }] },
+    events: [{ title: "PhD", note: "2024" }],
+    photo: { src: "images/phd-heidelberg.jpg", alt: "Me wearing my PhD graduation hat", w: 480, h: 640 } },
   { city: "Darmstadt, Germany", lon: 8.6512, lat: 49.8728, type: "job",
     events: [{ title: "Postdoc at GSI", note: "2024–present" }] },
   { city: "Stony Brook, NY, USA", lon: -73.1409, lat: 40.9257, type: "job",
@@ -323,12 +327,24 @@ const PLACES = [
           if (e.note) d.appendChild(document.createTextNode(" — " + e.note));
           tip.appendChild(d);
         });
+        if (place.photo) {
+          const img = document.createElement("img");
+          img.src = place.photo.src; img.alt = place.photo.alt;
+          img.width = place.photo.w; img.height = place.photo.h;
+          tip.appendChild(img);
+        }
       }
       const [bx, by] = toBox(grp.x, grp.y - grp.r);
       const half = Math.min(120, box.clientWidth / 2);
       tip.style.left = Math.max(half, Math.min(box.clientWidth - half, bx)) + "px";
       tip.style.top = by + "px";
+      tip.classList.remove("below");
       tip.hidden = false;
+      // If the box would run off the top of the screen, show it under the pin instead.
+      if (tip.getBoundingClientRect().top < 8) {
+        tip.classList.add("below");
+        tip.style.top = toBox(grp.x, grp.y + grp.r)[1] + "px";
+      }
       if (active && active !== node) active.classList.remove("active");
       active = node; node.classList.add("active");
     };
