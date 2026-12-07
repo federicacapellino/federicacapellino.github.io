@@ -119,7 +119,7 @@
     margin: 0 0 0.75rem;
   }
   .map { position: relative; }
-  .map svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .map svg { display: block; width: 100%; height: auto; overflow: hidden; border-radius: 8px; }
   .map .land { fill: var(--line); stroke: none; }
   .map .borders { fill: none; stroke: var(--bg); stroke-width: 0.8; vector-effect: non-scaling-stroke; }
   .map .pin .count { fill: var(--bg); font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; font-weight: 700; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
@@ -134,7 +134,7 @@
   }
   .reset:hover, .reset:focus-visible { border-color: var(--accent); color: var(--accent); }
   .hint {
-    margin: 0.5rem 0 0;
+    margin: 0.75rem 0 0;
     font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
     font-size: 0.78rem; color: var(--muted);
   }
