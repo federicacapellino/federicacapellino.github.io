@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research · Federica Capellino</title>
+<meta name="description" content="Federica Capellino's research on the quark-gluon plasma and heavy-ion collisions.">
+<style>
+  :root {
+    --bg: #fbfaf7;
+    --fg: #1d1d1f;
+    --muted: #6b6b70;
+    --line: #e4e1da;
+    --accent: #2f5d8a;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141518;
+      --fg: #ececee;
+      --muted: #9a9aa2;
+      --line: #2a2c31;
+      --accent: #8fb6dd;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    line-height: 1.6;
+    padding: 3rem 1.5rem;
+  }
+  main { max-width: 760px; margin: 0 auto; }
+  .back {
+    display: inline-block;
+    margin-bottom: 2rem;
+    color: var(--muted);
+    text-decoration: none;
+    font: 600 0.85rem ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  .back:hover, .back:focus-visible { color: var(--accent); }
+  .eyebrow {
+    font: 600 0.78rem ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--muted); margin: 0 0 0.5rem;
+  }
+  h1 { font-size: clamp(2rem, 6vw, 2.6rem); font-weight: 500; line-height: 1.15; margin: 0 0 1.5rem; }
+  .lede { font-size: 1.15rem; margin: 0 0 2.5rem; }
+  .lede b { font-weight: 600; }
+  section { border-top: 1px solid var(--line); padding: 1.75rem 0 0.5rem; }
+  h2 { font-size: 1.4rem; font-weight: 500; margin: 0 0 0.75rem; color: var(--accent); }
+  section p { margin: 0 0 1rem; }
+  .cite { color: var(--accent); text-decoration: none; }
+  .cite:hover { text-decoration: underline; }
+  figure { margin: 1.5rem 0; }
+  .plots { display: grid; gap: 0.75rem; grid-template-columns: 1fr; }
+  @media (min-width: 640px) { .plots { grid-template-columns: 1fr 1fr; } }
+  .plots img { display: block; width: 100%; height: auto; background: #fff; border-radius: 8px; padding: 0.5rem; border: 1px solid var(--line); }
+  figcaption { margin-top: 0.6rem; color: var(--muted); font-size: 0.95rem; }
+  .refs { margin: 1.5rem 0 0; padding-left: 1.75rem; font: 0.85rem/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--muted); }
+  .refs li { margin-bottom: 0.4rem; }
+  .refs li::marker { content: "[" counter(list-item) "]  "; }
+  .refs a { color: var(--fg); }
+  .refs a:hover { color: var(--accent); }
+  .refs a.j { color: var(--muted); text-decoration-color: var(--line); }
+  .todo {
+    color: var(--muted);
+    font: italic 0.95rem ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    border: 1px dashed var(--line); border-radius: 8px;
+    padding: 0.75rem 1rem;
+  }
+  footer { margin-top: 3rem; }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="./">← Federica Capellino</a>
+
+  <p class="eyebrow">Research</p>
+  <h1>Modelling the quark-gluon plasma</h1>
+  <p class="lede">Heavy-ion collisions are the experimental tool allowing us to create, for a millionth of an attosecond, a new state of strongly interacting nuclear matter, the <b>quark-gluon plasma (QGP)</b>, where quarks and gluons are deconfined. The QGP undergoes a rapid expansion and cools down until the quarks and gluons combine to form more complex objects in which they are confined, the hadrons. The main objective of high-energy nuclear physics and heavy-ion collisions is to produce and characterize the QGP to gain further insights into the theory of strongly interacting many-body systems.</p>
+
+  <section>
+    <h2>Fluid dynamics of charm quarks</h2>
+    <p>Heavy quarks (i.e. charm and beauty) are powerful tools to characterize the QGP produced in heavy-ion collisions. They are initially produced out of kinetic equilibrium via hard partonic scattering processes. Yet, measurements of anisotropic flow of charmed hadrons in Pb–Pb and O–O collisions pose the question regarding the possible thermalization of heavy quarks in the medium. By exploiting a mapping between transport theory and hydrodynamics <a class="cite" href="#ref1">[1</a>,<a class="cite" href="#ref2">2</a>,<a class="cite" href="#ref3">3]</a>, we developed a fluid-dynamic description of heavy-quark diffusion in the QCD plasma.</p>
+
+    <figure>
+      <div class="plots">
+        <img src="images/charm-yields.png" width="1203" height="893" alt="Integrated yields dN/dη of D0, D+, D*+, Ds+, Λc+ and J/ψ in 0–10% Pb–Pb collisions at 5.02 TeV: model bands compared with ALICE data">
+        <img src="images/charm-spectra.png" width="1227" height="909" alt="Transverse-momentum spectra of D0 and Λc+ in 0–10% Pb–Pb collisions at 5.02 TeV: model bands compared with ALICE data">
+      </div>
+      <figcaption>These plots show the agreement of our model with experimental measurements of integrated yields and transverse momentum distributions of charm hadrons produced at the LHC.</figcaption>
+    </figure>
+
+    <ol class="refs">
+      <li id="ref1">F. Capellino, A. Beraudo, A. Dubla, S. Floerchinger, S. Masciocchi, J. Pawlowski, I. Selyuzhenkov, <a href="https://arxiv.org/abs/2205.07692" target="_blank" rel="noopener">A fluid-dynamic approach to heavy-quark diffusion in the quark-gluon plasma</a>, <a class="j" href="https://doi.org/10.1103/PhysRevD.106.034021" target="_blank" rel="noopener">Phys. Rev. D 106, 034021 (2022)</a>.</li>
+      <li id="ref2">F. Capellino, A. Dubla, S. Floerchinger, E. Grossi, A. Kirchner, S. Masciocchi, <a href="https://arxiv.org/abs/2307.14449" target="_blank" rel="noopener">Fluid dynamics of charm quarks in the quark–gluon plasma</a>, <a class="j" href="https://doi.org/10.1103/PhysRevD.108.116011" target="_blank" rel="noopener">Phys. Rev. D 108, 116011 (2023)</a>.</li>
+      <li id="ref3">R. Facen, F. Capellino, E. Grossi, A. Dubla, S. Masciocchi, <a href="https://arxiv.org/abs/2510.25601" target="_blank" rel="noopener">Out-of-equilibrium contributions to charm hadrons in a fluid-dynamic approach</a>, <a class="j" href="https://doi.org/10.1103/wfmw-twlf" target="_blank" rel="noopener">Phys. Rev. D 114, 036035 (2026)</a>.</li>
+    </ol>
+  </section>
+
+  <footer><a class="back" href="./">← Back to the home page</a></footer>
+</main>
+</body>
+</html>

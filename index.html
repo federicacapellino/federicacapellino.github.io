@@ -38,7 +38,7 @@
   main { width: 100%; max-width: 480px; display: flex; flex-direction: column; }
   /* Phones: one column, in this order. */
   .side, .content { display: contents; }
-  .avatar { order: 1; } h1 { order: 2; } .latest { order: 3; } .links { order: 4; } .travels { order: 5; } .random { order: 6; }
+  .avatar { order: 1; } h1 { order: 2; } .intro { order: 3; } .latest { order: 4; } .links { order: 5; } .travels { order: 6; } .random { order: 7; }
   /* Wide screens: two columns, name and links on the left. */
   @media (min-width: 900px) {
     body { align-items: flex-start; padding: 5rem 2.5rem; }
@@ -46,7 +46,7 @@
     .side, .content { display: block; }
     .side { position: sticky; top: 5rem; align-self: start; }
     .side .avatar { width: 140px; height: 140px; }
-    .content .latest { margin-top: 0.5rem; }
+    .content .intro { margin-top: 0.25rem; }
   }
   h1 {
     font-size: clamp(2.2rem, 7vw, 3rem);
@@ -198,6 +198,28 @@
   .random a { color: var(--fg); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
   .random a:hover, .random a:focus-visible { color: var(--accent); text-decoration-color: var(--accent); }
   .random .meta { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 0.8rem; color: var(--muted); }
+  .intro { margin: -0.75rem 0 2.25rem; }
+  .intro p { margin: 0 0 0.9rem; color: var(--muted); font-size: 1.02rem; }
+  .intro p:last-child { margin-bottom: 0; }
+  .intro .lede {
+    color: var(--fg);
+    font-size: 1.22rem;
+    line-height: 1.5;
+    padding-left: 1rem;
+    border-left: 3px solid var(--accent);
+  }
+  .intro strong { color: var(--accent); font-weight: 600; }
+  .more {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    margin-top: 0.4rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--accent); border-radius: 999px;
+    color: var(--accent); text-decoration: none;
+    font: 600 0.9rem ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .more:hover, .more:focus-visible { background: var(--accent); color: var(--bg); outline: none; }
+  @media (min-width: 900px) { .intro { margin: 0.25rem 0 2.5rem; } .intro .lede { font-size: 1.35rem; } }
 </style>
 </head>
 <body>
@@ -239,8 +261,13 @@
   </div>
 
   <div class="content">
+  <section class="intro" aria-label="About me">
+    <p class="lede">I study the hottest system in town&nbsp;— and in the universe: <strong>the quark-gluon plasma</strong>, a state of matter that filled the early universe and that we recreate today by colliding heavy nuclei at the LHC.</p>
+    <a class="more" href="research.html">More about my research <span aria-hidden="true">→</span></a>
+  </section>
+
   <section class="latest" aria-labelledby="latest-h">
-    <h2 id="latest-h">Check out our latest work</h2>
+    <h2 id="latest-h">Check out our latest work!</h2>
     <ul>
       <li>
         <a href="https://arxiv.org/abs/2612.11028" target="_blank" rel="noopener">Müller–Israel–Stewart versus Langevin description of charm-quark transport in an expanding quark–gluon plasma</a>
